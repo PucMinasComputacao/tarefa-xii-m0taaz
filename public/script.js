@@ -33,10 +33,9 @@ function createMovieCard(movie) {
   poster.classList.add("movie-poster");
   if (movie.poster_path) {
     poster.src = IMAGE_BASE_URL + movie.poster_path;
-  } else {
-    poster.src = "https://via.placeholder.com/500x750?text=Sem+Imagem";
+    poster.alt = movie.title;
+    card.appendChild(poster);
   }
-  poster.alt = movie.title;
   const title = document.createElement("h3");
   title.classList.add("movie-title");
   title.textContent = movie.title;
@@ -61,7 +60,6 @@ function createMovieCard(movie) {
   } else {
     overview.textContent = "Sinopse não disponível.";
   }
-  card.appendChild(poster);
   card.appendChild(title);
   card.appendChild(year);
   card.appendChild(rating);
@@ -75,6 +73,7 @@ function renderMovies(movies) {
     showMessage("Nenhum filme encontrado.");
     return;
   }
+  showMessage("");
   movies.forEach(function (movie) {
     const card = createMovieCard(movie);
     movieList.appendChild(card);
