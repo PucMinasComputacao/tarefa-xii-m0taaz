@@ -4,12 +4,16 @@ const message = document.getElementById("message");
 const searchInput = document.getElementById("search");
 const btnSearch = document.getElementById("btnSearch");
 const API_URL = "https://api.themoviedb.org/3/movie/top_rated";
+const SEARCH_URL = "https://api.themoviedb.org/3/search/movie";
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 async function fetchMovies(query = "") {
   showMessage("Carregando filmes...");
   try {
-    let url = API_URL;
+    let url = `${API_URL}?api_key=${API_KEY}&language=pt-BR`;
+    if (query !== "") {
+      url = `${API_URL}/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(query)}`;
+    }
     const response = await fetch(url);
     const data = await response.json();
     showMessage("");
@@ -79,6 +83,18 @@ function renderMovies(movies) {
 function showMessage(text) {
   message.textContent = text;
 }
+
+async function searchMovies() {
+  const query = searchInput.value.trim();
+  const movies = await fetchMovies(query);
+  renderMovies(movies);
+}
+btnSearch.addEventListener("click", searchMovies);
+searchInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    searchMovies();
+  }
+});
 
 async function init() {
   const movies = await fetchMovies();
