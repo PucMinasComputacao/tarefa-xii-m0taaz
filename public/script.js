@@ -12,8 +12,9 @@ async function fetchMovies(query = "") {
   try {
     let url = `${API_URL}?api_key=${API_KEY}&language=pt-BR`;
     if (query !== "") {
-      url = `${API_URL}/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(query)}`;
+      url = `${SEARCH_URL}?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(query)}`;
     }
+    console.log("URL usada:", url);
     const response = await fetch(url);
     const data = await response.json();
     showMessage("");
