@@ -20,7 +20,7 @@ Tratamento básico de erros em requisições
 
 - <b>End Point escolhido:</b> Filmes mais bem avaliados (Top Rated).
 
-- <b>Breve descrição do fluxo:</b> Quando o site carrega, a função "init()" executa e puxa o "fetchMovies()", o qual requisita a API do TMDB usando um "fetch()". Depois a resposta é convertida para JSON e o array de filmes é retornado. Logo após, a função "renderMovies()" limpa o container de filmes e vê a lista recebida. Assim, para cada filme, a função "createMovieCard()" cria os cards com pôster, título, ano, nota e sinopse no container da página (com o css deixando-o em grid). Com isso, quando o usuário pesquisa por um nome, a função "searchMovies()" pega o texto digitado, pega o "fetchMovies(query)" de novo e, com esse termo, atualiza a lista exibida
+- <b>Breve descrição do fluxo:</b> Quando o site carrega, a função "init()" executa e puxa o "fetchMovies()", o qual requisita a API do TMDB usando um "fetch()". Depois a resposta é convertida para JSON e o array de filmes é retornado. Logo após, a função "renderMovies()" limpa o container de filmes e vê a lista recebida. Assim, para cada filme, a função "createMovieCard()" cria os cards com pôster, título, ano, nota e sinopse no container da página (com o css deixando-o em grid). Com isso, quando o usuário pesquisa por um nome, a função "searchMovies()" pega o texto digitado, pega o "fetchMovies(query)" de novo e, com esse termo, atualiza a lista exibida.
 
 ## Prints do trabalho
 
