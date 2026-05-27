@@ -20,14 +20,15 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .cabecalho h1 {
     font-size: 2rem;
     font-weight: bold;
 }
-
-/* Busca */
 
 .busca {
     display: flex;
@@ -57,7 +58,7 @@ body {
     background-color: #c59d00;
 }
 
-/* Conteúdo */
+/* Grid dos Cards */
 
 .container {
     max-width: 1200px;
@@ -71,15 +72,11 @@ body {
     margin-bottom: 20px;
 }
 
-/* Lista de filmes */
-
 .movie-list {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
 }
-
-/* Card */
 
 .movie-card {
     background-color: white;
