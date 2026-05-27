@@ -15,8 +15,8 @@ Tratamento básico de erros em requisições
 
 ## Informações Gerais
 
-- Nome:
-- Matricula:
+- Nome: Rafael Mota Azevedo
+- Matricula: 918434
 
 ## Prints do trabalho
 
